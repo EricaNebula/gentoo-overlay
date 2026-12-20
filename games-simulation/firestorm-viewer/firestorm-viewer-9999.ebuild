@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python3_{13..15} )
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
 
-inherit distutils-r1 desktop
+inherit distutils-r1 desktop xdg
 
 DESCRIPTION="Firestorm is a third party viewer derived from the official Second Life client."
 HOMEPAGE="https://www.firestormviewer.org/"
@@ -88,14 +88,13 @@ pkg_setup() {
     #   -Wno-array-bounds
     #
     # Necessary to compile with gcc16 
-    #   -Wno-sfinae-incomplete
     #   -Wno-stringop-overflow
     #   -Wno-format-truncation
     #
     # Ideally upstream will fix these things as they add compatibility for newer versions of gcc,
     # but right now they are targeting gcc-14 so there's not much point reporting them unless
     # I plan to fix things myself.
-    export CXXFLAGS="${CXXFLAGS} -Wno-free-nonheap-object -Wno-array-bounds -Wno-sfinae-incomplete -Wno-stringop-overflow -Wno-format-truncation"
+    export CXXFLAGS="${CXXFLAGS} -Wno-free-nonheap-object -Wno-array-bounds -Wno-stringop-overflow -Wno-format-truncation"
 }
 
 src_unpack() {
@@ -159,7 +158,7 @@ src_install() {
     do
         FILE="${DEST}/${name}"
         if [ -f "${FILE}" ]; then
-            echo fperms +x "${FILE}"
+            fperms +x "${FILE}"
         else
             echo "!! CANNOT APPLY FPERMS. FILE DOES NOT EXIST: ${FILE}"
         fi
