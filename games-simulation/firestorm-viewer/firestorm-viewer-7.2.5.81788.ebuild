@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
 
-inherit distutils-r1 desktop
+inherit distutils-r1 desktop xdg
 
 DESCRIPTION="Firestorm is a third party viewer derived from the official Second Life client."
 HOMEPAGE="https://www.firestormviewer.org/"
