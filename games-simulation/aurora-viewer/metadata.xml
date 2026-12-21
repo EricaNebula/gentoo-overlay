@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://gentoo.org">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">Aurora-Viewer/Aurora-Viewer</remote-id>
+	</upstream>
+	<use>
+		<flag name="openxr">Enable experimental VR headset viewing via <pkg>media-libs/openxr-loader</pkg></flag>
+	</use>
+    <maintainer type="person">
+		<email>ericanebula@proton.me</email>
+		<name>Erica Nebula</name>
+	</maintainer>
+</pkgmetadata>
